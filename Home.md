@@ -17,3 +17,4 @@ Follow the official Docker install guide:
   - for [Windows](https://docs.docker.com/desktop/windows/install/) 
 
 Make sure you also follow the post installation steps for [Linux](https://docs.docker.com/engine/install/linux-postinstall/).
+For Linux you also have to install docker-compose sepratly
