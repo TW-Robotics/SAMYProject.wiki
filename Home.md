@@ -1,0 +1,19 @@
+# SAMY Wiki
+Welcome to the SAMYProject wiki!
+# Documentation
+[Clone repositories]()
+
+[Build docker containers]()
+
+[Run BPMNbasedController]()
+
+[Write a new Python based Plugin]()
+
+[Write a new C++ based Plugin]()
+
+# Install Docker
+Follow the official Docker install guide:
+  - for [Ubuntu](https://docs.docker.com/engine/install/ubuntu/#set-up-the-repository)
+  - for [Windows](https://docs.docker.com/desktop/windows/install/) 
+
+Make sure you also follow the post installation steps for [Linux](https://docs.docker.com/engine/install/linux-postinstall/).
