@@ -8,8 +8,8 @@ docker build -t <name of the container> .
 ```
 To be able to use the example docker-compose files without modifications use these names:
 - SAMYCore: core
-- SAMYController: `type of controller`Controller (e.g.: BPMNController)
-- SAMYPlugins: `name of the plugin`Plugin (e.g.: UR5Plugin)
-- SAMYConfigEditor: configEditor
+- SAMYController: `type of controller`-controller (e.g.: bpmn-controller)
+- SAMYPlugins: `name of the plugin`-plugin (e.g.: ur5-plugin)
+- SAMYConfigEditor: config-editor
 
 If you choose other names you have to edit the docker-compose files and change the names of the services.
