@@ -5,6 +5,8 @@ Welcome to the SAMYProject wiki!
 
 [Build docker containers](https://github.com/TW-Robotics/SAMYProject/wiki/Build-Docker-containers)
 
+[Install UR5 simulation](https://github.com/TW-Robotics/SAMYProject/wiki/UR5-simulation)
+
 [Run BPMNbasedController]()
 
 [Write a new Python based Plugin]()
