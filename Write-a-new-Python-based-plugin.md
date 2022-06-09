@@ -1,0 +1,151 @@
+# Writing your first SAMY Plugin
+
+This guide will show you how to write a new SAMY plugin with the Python version. It will also explain how to test your plugin by sending a skill manually with the SAMYCore.
+
+# Creating a virtual environment
+
+The first step is to create an virtual environment with virtualenv. This is not strictly necessary but it is recommended.
+
+- Create a project folder.
+- Linux:
+	- Install virtualenv with `pip3 install virtualenv`
+	- Create a virtual environment with: `python3 -m venv venv`
+	- Activate the virtual environment with `source venv/bin/activate`
+- Windows: 
+	- Install virtualenv with `pip install virtualenv`
+	- Create a virtual environment with: `python -m venv venv`
+	- Activate the virtual environment with `.\venv\Scripts\activate`
+
+# Install the samyplugin package
+
+- Install some dependencies with \
+`pip3 install numpy math3d scipy ipython pypubsub python-dateutil pytz lxml cryptography`
+- The latest version of the samyplugin package is in the dist folder of the [SAMYPlugin_Templates](https://github.com/TW-Robotics/SAMYPlugins_Templates) repository. Copy the file `samyplugin-0.2-py3-none-any.whl` from the dist folder into a folder named `pip` in your project directory.
+- Then install the package with `pip3 install pip/samyplugin-0.2-py3-none-any.whl`
+
+# Create the main file
+
+Create a new file called `main.py`. \
+Add those lines:
+
+```
+from samyplugin import Plugin
+
+if __name__ == "__main__":
+
+    plugin_object = Plugin()
+
+    if len(sys.argv) < 3:
+        print("To few arguments:")
+        print("\"address of SAMYCore\" \"RobotName\" Optional: \"Path to settings\"")
+        sys.exit(1)
+    elif len(sys.argv) == 4:
+        plugin_object.set_settings_path(sys.argv[3])
+    elif len(sys.argv) > 4:
+        print("To many arguments:")
+        print("\"address of SAMYCore\" \"RobotName\" Optional: \"Path to settings\"")
+        sys.exit(1)
+
+    plugin_object.connect_to_core(sys.argv[1], 4840)
+    plugin_object.get_information_source_nodes()
+    plugin_object.subscribe_to_core(sys.argv[2])
+
+    plugin_object.disconnect_core()
+```
+
+Now lets explain what happens in each line. First an instance of the Plugin object is created.
+
+`plugin_object.connect_to_core(sys.argv[1], 4841)` connects to the SAMYCore using the address given as a command line parameter. The first argument is the IP-address of the core, the second the port that is used by the OPCUA server of the core. The port can be defined in the config files of the SAMYCore.  
+`plugin_object.subscribe_to_core(sys.argv[2])` starts the subscription to the SAMYCore. The argument is the name of the robot as defined in the config files of the SAMYCore. The process will remain in this method, waiting for commands, until the user exits the plugin.  
+`plugin_object.disconnect_core()` closes the subscription with the SAMYCore.
+
+# Create your robot object
+
+Now you have to create the object that is going to represent your device. In this tutorial we will create a simple object that prints the data of a moveTo command that the SAMYCore sends.
+
+- Create a file called `robot.py` and add those lines:
+
+```
+from pubsub import pub
+from samyplugin import CRCL_DataTypes
+
+class SAMYRobot():
+    def __init__(self, robot_settings_):
+        self.robot_settings = robot_settings_
+        pub.subscribe(self.print_move_to, "MoveTo")
+
+    def print_move_to(self, data):
+        print(data)
+```
+
+#### The important lines are:
+
+```
+from pubsub import pub
+```
+
+This imports a package that implements the publisher subscriber model. This is used to subscribe methods to the CRCL Topics.
+
+```
+pub.subscribe(self.print_move_to, "MoveTo")
+```
+
+Here a new subscription is created. The first argument is the method that will be called. The Second is the Topic. There is a topic for each CRCL-Command with the same name as the command. At the end of this guide is a list of all CRCL commands.
+
+```
+def print_move_to(self, data):
+```
+
+This is the function that is called whenever the plugin receives a MoveTo command from the core. The functions for the subscriptions can only have one argument besides `self`, named `data` in this example. In the `data` variable is the data of the CRCL command. In this case it is a `MoveToParametersSetDataType`. The structure of the data follows the CRCL specification ([https://github.com/usnistgov/crcl/blob/master/schemas/CRCLCommands.xsd](https://github.com/usnistgov/crcl/blob/master/schemas/CRCLCommands.xsd)). An easy way to figure out what data is included is to just print the data to the console.
+
+# Create an instance of robot object
+
+The only thing left to do is to create an instance of a robot object in the main function. For this we have to import the Robot object in the `main.py` file with:
+
+```
+from robot import SAMYRobot
+```
+
+Get the robot settings from the config files with:
+
+```
+robot_settings = plugin_object.get_robot_settings(sys.argv[2])
+```
+
+and then create the instance with:
+
+```
+robot_object = SAMYRobot(robot_settings)
+```
+
+The final `main.py` file looks like this:
+
+```
+from samyplugin import Plugin
+from robot import Robot
+
+if __name__ == "__main__":
+
+    plugin_object = Plugin()
+
+    if len(sys.argv) < 3:
+        print("To few arguments:")
+        print("\"address of SAMYCore\" \"RobotName\" Optional: \"Path to settings\"")
+        sys.exit(1)
+    elif len(sys.argv) == 4:
+        plugin_object.set_settings_path(sys.argv[3])
+    elif len(sys.argv) > 4:
+        print("To many arguments:")
+        print("\"address of SAMYCore\" \"RobotName\" Optional: \"Path to settings\"")
+        sys.exit(1)
+
+
+    robot_settings = plugin_object.get_robot_settings(sys.argv[2])
+    robot_object = SAMYRobot()
+
+    plugin_object.connect_to_core(sys.argv[1], 4840)
+    plugin_object.get_information_source_nodes()
+    plugin_object.subscribe_to_core(sys.argv[2])
+
+    plugin_object.disconnect_core()
+```
