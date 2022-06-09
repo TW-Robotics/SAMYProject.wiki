@@ -7,7 +7,7 @@ Welcome to the SAMYProject wiki!
 
 [Install UR5 simulation](https://github.com/TW-Robotics/SAMYProject/wiki/UR5-simulation)
 
-[Run BPMNbasedController]()
+[Run BPMNbasedController](https://github.com/TW-Robotics/SAMYProject/wiki/Run-BPMNbasedController-example)
 
 [Write a new Python based Plugin]()
 
