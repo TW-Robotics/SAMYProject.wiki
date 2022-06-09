@@ -9,7 +9,7 @@ Welcome to the SAMYProject wiki!
 
 [Run BPMNbasedController](https://github.com/TW-Robotics/SAMYProject/wiki/Run-BPMNbasedController-example)
 
-[Write a new Python based Plugin]()
+[Write a new Python based Plugin](https://github.com/TW-Robotics/SAMYProject/wiki/Write-a-new-Python-based-plugin)
 
 [Write a new C++ based Plugin]()
 
