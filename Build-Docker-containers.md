@@ -16,9 +16,16 @@ To be able to use the example docker-compose files without modifications use the
 
 If you choose other names you have to edit the docker-compose files and change the names of the services.
 
-## Building SAMYCore Docker container
-To successful build the SAMYCore Docker container you first have to checkout the docker branch ([What are git branches.](https://www.atlassian.com/de/git/tutorials/using-branches)).
+## Building SAMYCore Docker image
+To successful build the SAMYCore Docker image you first have to checkout the docker branch ([What are git branches.](https://www.atlassian.com/de/git/tutorials/using-branches)).
 
 You can do that with the command: `git checkout origin/docker` while you are in the root folder of the SAMYCore repository. 
 
-Then build the docker container with: `docker build -t core .` (Make sure you do not forget the . at the end.)
+Then build the docker image with: `docker build -t core .` (Make sure you do not forget the . at the end.)
+
+## Building the BPMNbasedController image
+To build the BPMNbasedController Docker image you have to first checkout the BPMNbasedController branch.
+
+You can do that with the command: `git checkout origin/BPMNbasedController`
+
+Then build the image with: `docker build -t bpmn-controller .` (Make sure you do not forget the . at the end.)
