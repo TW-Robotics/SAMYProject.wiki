@@ -1,4 +1,6 @@
 # BPMNbasedController example
+![image](https://user-images.githubusercontent.com/77610858/172862107-c53bc19d-30c3-4b3a-b16c-d9e0bb4835ad.png)
+
 ## Cloning the repositories
 The first step is to clone the repositories SAMYCore, SAMYControl and SAMYPlugins.
 
