@@ -13,6 +13,10 @@ Welcome to the SAMYProject wiki!
 
 [Write a new C++ based Plugin]()
 
+# Helpful links
+
+[Converting between different rotation representations](https://github.com/TW-Robotics/SAMYProject/wiki/Converting-between-different-rotation-representations)
+
 # Install Docker
 Follow the official Docker install guide:
   - for [Ubuntu](https://docs.docker.com/engine/install/ubuntu/#set-up-the-repository)
