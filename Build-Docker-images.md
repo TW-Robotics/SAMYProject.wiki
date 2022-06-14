@@ -1,4 +1,4 @@
-# Building Docker containers
+# Building Docker images
 To be able to run the SAMY framework with docker-compose, you first have to build the docker images for each of the SAMY components.
 In each repository of the SAMY project are Dockerfiles included. 
 
