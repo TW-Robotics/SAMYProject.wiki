@@ -29,6 +29,7 @@ Create a new file called `main.py`. \
 Add those lines:
 
 ```
+import sys
 from samyplugin import Plugin
 
 if __name__ == "__main__":
@@ -121,6 +122,7 @@ robot_object = SAMYRobot(robot_settings)
 The final `main.py` file looks like this:
 
 ```
+import sys
 from samyplugin import Plugin
 from robot import Robot
 
@@ -141,7 +143,7 @@ if __name__ == "__main__":
 
 
     robot_settings = plugin_object.get_robot_settings(sys.argv[2])
-    robot_object = SAMYRobot()
+    robot_object = SAMYRobot(robot_settings)
 
     plugin_object.connect_to_core(sys.argv[1], 4840)
     plugin_object.get_information_source_nodes()
@@ -149,3 +151,25 @@ if __name__ == "__main__":
 
     plugin_object.disconnect_core()
 ```
+# Sending data to the SAMYCore
+
+The line `plugin_object.get_information_source_nodes()` reads all the information sources available in the SAMYCore and make them available for the robot\_object. For example lets write a CRCL\_Pose to the SAMYCore. The first thing we have to do is edit the configuration for the SAMY\_Core to add a information source with the type CRCL\_PoseDataType. In the config files folder there is a `InformationSources.yaml` file. 
+To create a new information source we add this to the config file:
+
+```
+  - InformationSource:
+      InformationSourceName: "SuperPose"
+      DataTypes:
+             - CRCL_PoseDataType
+```
+
+You can see that it has a name and a datatype, witch is `CRCL_PoseDataType`. The name will be used to identify it from the plugin and we have to make sure that the data we write in the information source has the same datatype. 
+When changing information sources the SAMYCore needs to be restarted. We now want that, when we receive a MoveTo command, we write a pose to the information source. For that we have to add these lines to our `print_move_to` method:
+
+```
+camera_pose = CRCL_DataTypes.CRCL_PoseDataType()
+camera_pose.point.x = 100
+pub.sendMessage("write_information_source", name="SuperPose", data=camera_pose)
+```
+
+Here we create an object of CRCL_PoseDataType, then assign it the x value 100. Then we send a message to the topic `write_information_source` with the name of the information source and the data. The `samyplugin` module will write the data in the SAMYCore OPCUA server. To see if it worked navigate to the `InformationSources` object in UA-Expert, unfold it and drag the `SuperPose` node into the `Data Acess View`. You can then see the values by double-clicking the Value field.
