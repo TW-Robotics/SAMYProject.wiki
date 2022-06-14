@@ -55,6 +55,28 @@ Robots:
 ```
 Each machine has to have a name and ID and a list of skills this machine supports. There can be any other fields that the specific plugin uses.
 
+### Skills.yaml
+Here you can define what skills are available and what CRCL commands the skills have. There are two types of skills, fundamental skills and complex skills. Fundamental skills consists only of CRCL commands, complex skills consist of CRCL commands and previously defined fundamental or complex skills. Here is an example for some skills:
+```
+FundamentalSkills: # Fundamental skills are only composed by CRCL commands
+   - FundamentalSkill:
+         SkillName: GripperApproach
+         CRCLCommands:
+             - MoveTo
+   - FundamentalSkill:
+         SkillName: GripperAttach
+         CRCLCommands:
+             - MoveTo
+             - MoveTo
+             - SetEndeffector   
+ComplexSkills: # Complex Skills can use CRCL commands, previously defined fundamental and complex skills
+  - ComplexSkill:
+      SkillName: PickSkill
+      CRCLCommands_And_PreviousSkills:
+        - GripperApproach # Move robot to start position
+        - GripperAttach # Pick part
+```
+
 ## Creating the BPMN diagram
 Each process relates to a skill that is going to be executed. 
 When creating the BPMN diagram each process name has to follow a naming convention. The name has to start with the name of the plugin that will run the skill, followed by a `:` and the name of the skill. Here is an example: `RobotUR5:MoveTo`. In this example the name of the plugin is `RobotUR5` and the name of the skill is `MoveTo`.
