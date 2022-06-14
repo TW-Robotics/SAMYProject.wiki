@@ -1,5 +1,5 @@
 # Implementing a new UseCase
-When creating a new UseCase it is advised to start with the configuration of the example UseCase. To do that create a new folder for your UseCase and copy the samyConfigFiles folder and the docker-compose.yaml file from the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) repository in that folder. 
+When creating a new UseCase it is advised to start with the configuration of the example UseCase. To do that create a new folder for your UseCase and copy the samyConfigFiles folder and the docker-compose.yaml file from the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) (the BPMNbasedController branch) repository in that folder. 
 
 Implementing a new UseCase takes 5 steps:
   1. Creating SAMYPlugins for every machine that will be used 
@@ -18,6 +18,42 @@ There are 4 config files that need to be edited:
 - InformationSources.yaml
 - RobotsConfiguration.yaml
 - Skills.yaml
+
+### DataBaseFile.yaml
+This file contains all parameters that are known before the UseCase is started. The parameters can be all CRCL data types. Some examples are in the config files in the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) repository (the BPMNbasedController branch). 
+
+### InformationSources.yaml
+Here you can create parameters that can be set by other plugins during execution of the UseCase. For example, to get the pose a robot should move to, from a camera you can create a InformationSource called `CameraPose` like that:
+```
+InformationSources:
+  - InformationSource:
+      InformationSourceName: "CameraPose"
+      DataTypes:
+             - MoveToParametersSetDataType
+```
+Then in the camera plugin you write in this information source with the [provided mechanism](https://github.com/TW-Robotics/SAMYProject/wiki/Write-a-new-Python-based-plugin) in the samyplugin pip package. After that you can use the pose in a following skill by giving the skill the name of the InformationSource as a parameter. (Attention: not jet implemented)
+
+### RobotsConfiguration.yaml
+In the RobotsConfiguration file you tell the SAMYCore what machines are available. You can also add configurations for the individual machines that the plugins can access. Here is an example for a robot:
+``` 
+Robots:
+  - Robot:
+      Name: RobotUR5
+      ID: 1234
+      Skills:
+        - MoveSkill
+        - GripperApproach
+        - GripperAttach
+      Address: "10.0.0.27"
+      Workobject:
+        - -0.12
+        - -0.4
+        - 0.15
+        - 0.0
+        - 0.0
+        - -1.57
+```
+Each machine has to have a name and ID and a list of skills this machine supports. There can be any other fields that the specific plugin uses.
 
 ## Creating the BPMN diagram
 Each process relates to a skill that is going to be executed. 
