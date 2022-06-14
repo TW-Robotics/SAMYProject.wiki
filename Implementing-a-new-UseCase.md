@@ -53,7 +53,7 @@ Robots:
         - 0.0
         - -1.57
 ```
-Each machine has to have a name and ID and a list of skills this machine supports. There can be any other fields that the specific plugin uses.
+Each machine has to have a name, an ID and a list of skills this machine supports. There can be any other fields that the specific plugin uses.
 
 ### Skills.yaml
 Here you can define what skills are available and what CRCL commands the skills have. There are two types of skills, fundamental skills and complex skills. Fundamental skills consists only of CRCL commands, complex skills consist of CRCL commands and previously defined fundamental or complex skills. Here is an example for some skills:
