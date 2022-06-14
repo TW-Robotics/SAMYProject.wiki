@@ -13,6 +13,8 @@ Welcome to the SAMYProject wiki!
 
 [Write a new C++ based Plugin]()
 
+[Implementing a new UseCase](https://github.com/TW-Robotics/SAMYProject/wiki/Implementing-a-new-UseCase)
+
 # Helpful links
 
 [Converting between different rotation representations](https://github.com/TW-Robotics/SAMYProject/wiki/Converting-between-different-rotation-representations)
