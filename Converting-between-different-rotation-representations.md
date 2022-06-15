@@ -3,4 +3,4 @@
 ## CRCL
 The poses in CRCL use the x and z vectors of a rotation matrix.
 ## UR5
-The UR5 uses axis with angle magnitude (radians). 
+The UR5 uses Axis-angle representation: rotation axis with angle magnitude in radians https://en.wikipedia.org/wiki/Axis%E2%80%93angle_representation 
