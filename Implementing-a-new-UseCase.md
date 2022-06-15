@@ -5,7 +5,7 @@ Implementing a new UseCase takes 5 steps:
   1. Creating SAMYPlugins for every machine that will be used 
   1. Package them as Docker images
   1. Edit the configuration files
-  1. Create the BPMN diagram
+  1. Create the BPMN diagram 
   1. Write a docker-compose file to start the UseCase
 
 How to create SAMYPlugins is described [here](https://github.com/TW-Robotics/SAMYProject/wiki/Write-a-new-Python-based-plugin) (Python) and [here]()(C++).\
