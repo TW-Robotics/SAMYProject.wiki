@@ -36,7 +36,7 @@ InformationSources:
              - CRCL_PoseDataType
              - Boolean
 ```
-The object node "InformationSources" will have one children called "CameraPose". For each data type in the array of data types, the "CameraPose" will have a variable child with the given data type. Currently the supported data types in this file include all CRCL data types, all the OPC UA standard DataTypes and all of the OPC UA robotics specification DataTypes.
+The object node "InformationSources" will have one children called "CameraPose". For each data type in the array of data types, the "CameraPose" will have two variable children (CameraPose_0 and CameraPose_1) with the given data type (with the corresponding ordering). Currently the supported data types in this file include all CRCL data types, all the OPC UA standard DataTypes and all of the OPC UA robotics specification DataTypes.
 
 This information source could also be used for example for achieving certain degree of coordination between two scripted skills, where they use a node among the information sources as communication mechanism. For example, imagine two agents should execute execute alternatively a certain loop of operations. They would use one information source to indicate each other that they have finished its current loop iteration, so the other agent can proceed with its loop iteration.
 
