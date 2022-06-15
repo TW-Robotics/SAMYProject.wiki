@@ -20,18 +20,25 @@ There are 4 config files that need to be edited:
 - Skills.yaml
 
 ### DataBaseFile.yaml
-This file contains all parameters that are known before the UseCase is started. The parameters can be all CRCL data types. Some examples are in the config files in the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) repository (the BPMNbasedController branch). 
+This file aims to allow users loading information about CONSTANTS that are fixed and known in a system. For example, these constants could be certain locations within a factory or laboratory, known grab poses for certain objects, certain configuration values, etc.
+For each given element in this file, a variable node of the given data type will appear in the SAMYCore as a children of the DataBase object node. The value of this node will be set to the value given in this file at launch time of the SAMYCore. 
+The elements in this file can use all CRCL data types, all the OPC UA standard DataTypes and all of the OPC UA robotics specification DataTypes. Some examples are in the config files in the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) repository (the BPMNbasedController branch). 
 
 ### InformationSources.yaml
-Here you can create parameters that can be set by other plugins during execution of the UseCase. For example, to get the pose a robot should move to, from a camera you can create a InformationSource called `CameraPose` like that:
+This file aims to allow users modeling DYNAMIC variables that change during runtime. It also allows "clustering" together related information and pseudomodelling unknown data types by grouping different variables (with different data types) together as children of the same object node. Its main purpose usually will be introducing into the system information coming from sensors or computations, and enable exchange of information between plugins.
+
+For example, one could use a camera with a certain algorithm that computes a pose a robot should move to, that also requires an additional boolean indicating wether the current computed value satisfies certain accuracy threshold and should be used. For this purpose, one can create an InformationSource called `CameraPose` like this:
 ```
 InformationSources:
   - InformationSource:
       InformationSourceName: "CameraPose"
       DataTypes:
-             - MoveToParametersSetDataType
+             - CRCL_PoseDataType
+             - Boolean
 ```
-Then in the camera plugin you write in this information source with the [provided mechanism](https://github.com/TW-Robotics/SAMYProject/wiki/Write-a-new-Python-based-plugin) in the samyplugin pip package. After that you can use the pose in a following skill by giving the skill the name of the InformationSource as a parameter. (Attention: not jet implemented)
+The object node "InformationSources" will have one children called "CameraPose". For each data type in the array of data types, the "CameraPose" will have a variable child with the given data type. Currently the supported data types in this file include all CRCL data types, all the OPC UA standard DataTypes and all of the OPC UA robotics specification DataTypes.
+
+This information source could also be used for example for achieving certain degree of coordination between two scripted skills, where they use a node among the information sources as communication mechanism. For example, imagine two agents should execute execute alternatively a certain loop of operations. They would use one information source to indicate each other that they have finished its current loop iteration, so the other agent can proceed with its loop iteration.
 
 ### RobotsConfiguration.yaml
 In the RobotsConfiguration file you tell the SAMYCore what machines are available. You can also add configurations for the individual machines that the plugins can access. Here is an example for a robot:
