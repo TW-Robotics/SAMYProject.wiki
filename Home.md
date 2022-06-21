@@ -3,7 +3,7 @@ Welcome to the SAMYProject wiki!
 # Documentation
 [Clone repositories](https://github.com/TW-Robotics/SAMYProject/wiki/Clone-repositories)
 
-[Build docker images](https://github.com/TW-Robotics/SAMYProject/wiki/Build-Docker-containers)
+[Build docker images](https://github.com/TW-Robotics/SAMYProject/wiki/Build-Docker-images)
 
 [Install UR5 simulation](https://github.com/TW-Robotics/SAMYProject/wiki/UR5-simulation)
 
