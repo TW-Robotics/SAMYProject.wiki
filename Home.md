@@ -13,7 +13,7 @@ Some of the guides will require a basic knowledge of how git and GitHub works. I
 
 [Write a new Python based Plugin](https://github.com/TW-Robotics/SAMYProject/wiki/Write-a-new-Python-based-plugin)
 
-[Write a new C++ based Plugin]()
+[Write a new C++ based Plugin]() (coming soon)
 
 [Implementing a new UseCase](https://github.com/TW-Robotics/SAMYProject/wiki/Implementing-a-new-UseCase)
 
