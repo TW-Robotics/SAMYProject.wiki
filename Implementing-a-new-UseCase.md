@@ -83,6 +83,22 @@ ComplexSkills: # Complex Skills can use CRCL commands, previously defined fundam
         - GripperApproach # Move robot to start position
         - GripperAttach # Pick part
 ```
+### BPMNbasedController_Configuration_File.yaml
+The bpmn-controller needs to know at which state the plugin is ready to receive a new command. This can be defined in the BPMNbasedController_Configuration_File.yaml file. Here is an example: 
+```
+States:
+  RobotUR5_Ready:
+    key: Robot_RobotUR5_CurrentState
+    type: String
+    values:
+     - Ready
+  Start_Ready:
+    key: Robot_RobotUR5_CurrentState
+    type: String
+    values:
+     - Ready
+```
+The first block tells the controller that a plugin with the name RobotUR5 is ready when the state has the value Ready. This block remains the same for each plugin, only the name for the plugin needs to be changed. The format for the name of the block is `<name of the plugin>_Ready` The format for the key is `Robot_<name of the plugin>_CurrentState` The next block tells the controller when he can start to run. In this case he waits for the RobotUR5 to reach the state `ready`.
 
 ## Creating the BPMN diagram
 Here is a guide on how to work with the [SAMY-BPMN editor](https://github.com/TW-Robotics/SAMYProject/blob/main/Documentation/SAMY-BPMN_Editor_Anleitung.pdf). When creating your diagram there are some things to keep in mind:
