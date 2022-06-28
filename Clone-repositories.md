@@ -8,7 +8,7 @@ The SAMY project is split into multiple git repositories. These are:
 
 [SAMYControl](https://github.com/TW-Robotics/SAMYControl)
 
-To run the example UseCases you need to clone SAMYCore, SAMYPlugins, SAMYControl and SAMYConfigEditor.
+To run the example UseCases you need to clone SAMYCore, SAMYPlugins and SAMYControl.
 
 To clone a repository you first have to install git:
 - on Ubuntu run `sudo apt install git`
