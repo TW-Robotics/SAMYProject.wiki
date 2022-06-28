@@ -1,5 +1,5 @@
 # Implementing a new UseCase
-When creating a new UseCase it is advised to start with the configuration of the example UseCase. To do that create a new folder for your UseCase and copy the samyConfigFiles folder and the docker-compose.yaml file from the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) (the BPMNbasedController branch) repository in that folder. 
+When creating a new UseCase it is advised to start with the configuration of the example UseCase. To do that create a new folder for your UseCase and copy the samyConfigFiles folder and the docker-compose.yaml file from the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) repository (the BPMNbasedController branch) in that folder. 
 
 Implementing a new UseCase takes 5 steps:
   1. Creating SAMYPlugins for every machine that will be used 
