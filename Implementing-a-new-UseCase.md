@@ -85,6 +85,8 @@ ComplexSkills: # Complex Skills can use CRCL commands, previously defined fundam
 ```
 
 ## Creating the BPMN diagram
+Here is a guide on how to work with the [SAMY-BPMN editor](https://github.com/TW-Robotics/SAMYProject/blob/main/Documentation/SAMY-BPMN_Editor_Anleitung.pdf). When creating your diagram there are some things to keep in mind:
+
 Each process relates to a skill that is going to be executed. 
 When creating the BPMN diagram each process name has to follow a naming convention. The name has to start with the name of the plugin that will run the skill, followed by a `:` and the name of the skill. Here is an example: `RobotUR5:MoveToSkill`. In this example the name of the plugin is `RobotUR5` and the name of the skill is `MoveToSkill`.
 
