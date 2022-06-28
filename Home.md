@@ -1,5 +1,7 @@
 # SAMY Wiki
 Welcome to the SAMYProject wiki!
+Some of the guides will require a basic knowledge of how git and GitHub works. If you never worked with git please read this [guide](https://docs.github.com/en/get-started/quickstart/hello-world).
+
 # Documentation
 [Clone repositories](https://github.com/TW-Robotics/SAMYProject/wiki/Clone-repositories)
 
