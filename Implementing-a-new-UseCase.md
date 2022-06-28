@@ -141,3 +141,5 @@ services:
       - ./samyConfigFiles:/usr/src/samy/configFiles
 ```
 The first line only specifies the version for the docker-compose syntax. The second line starts the block for defining services. Each UseCase must have the core, the controller and at least one plugin service (in the example the ur5 service). For every service you have to tell the service where to find the SAMY config files. This is done with a docker volume. the part before the `:` defines where on the host computer the config files are. In this case it is a relative path meaning there is a folder in the same location as the docker-compose.yaml file with the name `samyConfigFiles`. For the core and controller service there are no other changes to be made. For the plugin services you have to edit the name of the image and the name of the plugin. 
+
+Once you have made your changes you can open a terminal in the folder where the docker-compose file is and start the SAMY pipeline with `docker-compose up`.
