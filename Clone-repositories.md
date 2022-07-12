@@ -2,7 +2,7 @@ The SAMY project is split into multiple git repositories. These are:
 
 [SAMYCore](https://github.com/TW-Robotics/SAMYCore)
 
-[SAMYPlguins](https://github.com/TW-Robotics/SAMYPlugins)
+[SAMYPlugins](https://github.com/TW-Robotics/SAMYPlugins)
 
 [SAMYPlugins_Templates](https://github.com/TW-Robotics/SAMYPlugins_Templates)
 
