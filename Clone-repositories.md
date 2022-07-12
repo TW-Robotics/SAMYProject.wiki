@@ -20,4 +20,4 @@ Then open a terminal and run `git clone <address of repo>`
 If you want to clone all repos at once you can do that by cloning the SAMYProject repositorie with `git clone --recursive git@github.com:TW-Robotics/SAMYProject.git`. 
 
 # Git for Windows
-If you are using git on windows you may get the error `invalid path: ... `. To fix this open a command line and type `git config --global core.protectNTFS false`.
+If you are using git on windows you may get the error `invalid path: ... `. To fix this, open a command line and type `git config --global core.protectNTFS false`.
