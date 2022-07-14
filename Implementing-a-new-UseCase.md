@@ -119,17 +119,24 @@ Here is an how the definition of the above example looks like in the diagram xml
 ```
 The line you have to add looks like this:
 ```
-<param key='1'>HomePosition</param>
+<param key='1' type='data' >HomePosition</param>
 ```
-Here the name of the parameter as defined in the DataBaseFile is `HomePosition`. If your skill has multiple parameters you have to add one line for each parameter in the same order as they appear in the skill. The key needs to be incremented as well. Here is how the finished example looks:
+Here the name of the parameter as defined in the DataBaseFile is `HomePosition`. If your skill has multiple parameters you have to add one line for each parameter in the same order as they appear in the skill. The key needs to be incremented as well. The `type` field tells the SAMYCore where to look for the data, ether in the DataBaseFile (data) or in the InformationSources (info).  Here is how the finished example looks:
 ```
   <SamyBpmnModel:Process id="place_id_4" name="RobotUR5:MoveToSkill">
     <incoming>trans_id_3</incoming>
     <outgoing>trans_id_21</outgoing>
-    <param key='1'>HomePosition</param>
+    <param key='1' type='data' >HomePosition</param>
   </SamyBpmnModel:Process>
 ```
-
+And here an example with the data in the InformationSources:
+```
+  <SamyBpmnModel:Process id="place_id_4" name="RobotUR5:MoveToSkill">
+    <incoming>trans_id_3</incoming>
+    <outgoing>trans_id_21</outgoing>
+    <param key='1' type='info' >CameraPosition</param>
+  </SamyBpmnModel:Process>
+```
 
 ## Writing the docker-compose file
 The last step is to write the docker-compose file. This file lists all components that need to be started to run a UseCase.
