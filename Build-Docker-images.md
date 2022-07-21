@@ -58,4 +58,4 @@ COPY . ./
 RUN pip3 install pip/opcua-0.98.13-py3-none-any.whl 
 RUN pip3 install pip/samyplugin-0.2-py3-none-any.whl
 ```
-For this to work there has to be a folder called `pip` with the custom opcua and the samyplugin python packages in the same directory as the Dockerfile. You can find those in the [SAMYPlugin_Templates](https://github.com/TW-Robotics/SAMYPlugins_Templates/tree/main) repository (in the dist folder). If your plugin needs other pip packages, simply add them to the `pip3 install` cammand.
+For this to work there has to be a folder called `pip` with the custom opcua and the samyplugin python packages in the same directory as the Dockerfile. You can find those in the [SAMYPlugin_Templates](https://github.com/TW-Robotics/SAMYPlugins_Templates/tree/main) repository (in the dist folder). If your plugin needs other pip packages, simply add them to the `pip3 install` command.
