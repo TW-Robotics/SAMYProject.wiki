@@ -17,6 +17,8 @@ Some of the guides will require a basic knowledge of how git and GitHub works. I
 
 [Implementing a new UseCase](https://github.com/TW-Robotics/SAMYProject/wiki/Implementing-a-new-UseCase)
 
+[SAMY BPMN](https://github.com/TW-Robotics/SAMYProject/wiki/SAMY-BPMN)
+
 # Helpful links
 
 [Converting between different rotation representations](https://github.com/TW-Robotics/SAMYProject/wiki/Converting-between-different-rotation-representations)
