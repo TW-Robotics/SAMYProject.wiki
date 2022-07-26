@@ -21,6 +21,8 @@ Some of the guides will require a basic knowledge of how git and GitHub works. I
 
 [SAMY BPMN](https://github.com/TW-Robotics/SAMYProject/wiki/SAMY-BPMN)
 
+[Included Plugins](https://github.com/TW-Robotics/SAMYProject/wiki/Included-Plugins)
+
 # Helpful links
 
 [Converting between different rotation representations](https://github.com/TW-Robotics/SAMYProject/wiki/Converting-between-different-rotation-representations)
