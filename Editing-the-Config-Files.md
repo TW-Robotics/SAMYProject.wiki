@@ -16,7 +16,7 @@ The elements in this file can use all CRCL data types, all the OPC UA standard D
 This file aims to allow users modeling DYNAMIC variables that change during runtime. It also allows "clustering" together related information and pseudomodelling unknown data types by grouping different variables (with different data types) together as children of the same object node. Its main purpose usually will be introducing into the system information coming from sensors or computations, and enable exchange of information between plugins.
 
 For example, one could use a camera with a certain algorithm that computes a pose a robot should move to, that also requires an additional boolean indicating wether the current computed value satisfies certain accuracy threshold and should be used. For this purpose, one can create an InformationSource called `CameraPose` like this:
-```
+``` yaml
 InformationSources:
   - InformationSource:
       InformationSourceName: "CameraPose"
@@ -30,7 +30,7 @@ The information sources could also be used for example for achieving certain deg
 
 ## RobotsConfiguration.yaml
 In the RobotsConfiguration file you tell the SAMYCore what machines are available. You can also add configurations for the individual machines that the plugins for that machine can access. Here is an example for a robot:
-``` 
+``` yaml
 Robots:
   - Robot:
       Name: RobotUR5
@@ -52,7 +52,7 @@ Each machine has to have a name, an ID and a list of skills this machine support
 
 ## Skills.yaml
 Here you can define what skills are available and what CRCL commands the skills have. There are two types of skills, fundamental skills and complex skills. Fundamental skills consists only of CRCL commands, complex skills consist of CRCL commands and previously defined fundamental or complex skills. Here is an example for some skills:
-```
+``` yaml
 FundamentalSkills: # Fundamental skills are only composed by CRCL commands
    - FundamentalSkill:
          SkillName: GripperApproach
@@ -73,7 +73,7 @@ ComplexSkills: # Complex Skills can use CRCL commands, previously defined fundam
 ```
 ## BPMNbasedController_Configuration_File.yaml
 The bpmn-controller needs to know at which state the plugin is ready to receive a new command. This can be defined in the BPMNbasedController_Configuration_File.yaml file. Here is an example: 
-```
+``` yaml
 States:
   RobotUR5_Ready:
     key: Robot_RobotUR5_CurrentState
