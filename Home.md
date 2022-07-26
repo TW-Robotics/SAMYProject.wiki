@@ -31,8 +31,9 @@ Follow the official Docker install guide:
   - for [Windows](https://docs.docker.com/desktop/windows/install/) 
 
 Make sure you also follow the post installation steps for [Linux](https://docs.docker.com/engine/install/linux-postinstall/).
+For Windows you have to complete the WSL 2 installation by following step 4 of this [guide](https://docs.microsoft.com/en-us/windows/wsl/install-manual#step-4---download-the-linux-kernel-update-package).
 
-For Linux you also have to install docker-compose separately with:
+For Ubuntu you also have to install docker-compose separately with:
 ```
 sudo apt install docker-compose
 ```
