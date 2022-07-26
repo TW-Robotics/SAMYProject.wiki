@@ -5,6 +5,8 @@ There are 4 config files that need to be edited:
 - RobotsConfiguration.yaml
 - Skills.yaml
 
+If you are using Windows to edit the config files, do not use the standard Windows editor. This will lead to corrupt files that SAMY can no longer read!
+
 ## DataBaseFile.yaml
 This file aims to allow users loading information about CONSTANTS that are fixed and known in a system. For example, these constants could be certain locations within a factory or laboratory, known grab poses for certain objects, certain configuration values, etc.
 For each given element in this file, a variable node of the given data type will appear in the SAMYCore as a children of the DataBase object node. The value of this node will be set to the value given in this file at launch time of the SAMYCore. 
