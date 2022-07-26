@@ -24,7 +24,7 @@ Most skills will need some parameters to run. In the SAMY framework parameters a
 ### Add the parameter names to the BPMN diagram
 To add the name of the parameters you have to find the definition of the process in the diagram file and add a line to it (The process definitions are close to the end of the file). 
 Here is an how the definition of the above example looks like in the diagram xml file:
-```
+``` xml
   <SamyBpmnModel:Process id="place_id_4" name="RobotUR5:MoveToSkill">
     <incoming>trans_id_3</incoming>
     <outgoing>trans_id_21</outgoing>
@@ -35,7 +35,7 @@ The line you have to add looks like this:
 <param key='1' type='data' >HomePosition</param>
 ```
 Here the name of the parameter as defined in the DataBaseFile is `HomePosition`. If your skill has multiple parameters you have to add one line for each parameter in the same order as they appear in the skill. The key needs to be incremented as well. The `type` field tells the SAMYCore where to look for the data, ether in the DataBaseFile (data) or in the InformationSources (info).  Here is how the finished example looks:
-```
+``` xml
   <SamyBpmnModel:Process id="place_id_4" name="RobotUR5:MoveToSkill">
     <incoming>trans_id_3</incoming>
     <outgoing>trans_id_21</outgoing>
@@ -43,7 +43,7 @@ Here the name of the parameter as defined in the DataBaseFile is `HomePosition`.
   </SamyBpmnModel:Process>
 ```
 And here an example with the data in the InformationSources:
-```
+``` xml
   <SamyBpmnModel:Process id="place_id_4" name="RobotUR5:MoveToSkill">
     <incoming>trans_id_3</incoming>
     <outgoing>trans_id_21</outgoing>
@@ -54,7 +54,7 @@ And here an example with the data in the InformationSources:
 ## Writing the docker-compose file
 The last step is to write the docker-compose file. This file lists all components that need to be started to run a UseCase.
 Here is the an example:
-```
+``` yaml
 version: "3.3"
 services:
   core:
