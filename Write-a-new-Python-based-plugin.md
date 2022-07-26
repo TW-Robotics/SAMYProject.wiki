@@ -28,7 +28,7 @@ The first step is to create an virtual environment with virtualenv. This is not 
 Create a new file called `main.py`. \
 Add those lines:
 
-```
+``` python
 import sys
 from samyplugin import Plugin
 
@@ -66,7 +66,7 @@ Now you have to create the object that is going to represent your device. In thi
 
 - Create a file called `robot.py` and add those lines:
 
-```
+``` python
 from pubsub import pub
 from samyplugin import CRCL_DataTypes
 
@@ -81,19 +81,19 @@ class SAMYRobot():
 
 #### The important lines are:
 
-```
+``` python
 from pubsub import pub
 ```
 
 This imports a package that implements the publisher subscriber model. This is used to subscribe methods to the CRCL Topics.
 
-```
+``` python
 pub.subscribe(self.print_move_to, "MoveTo")
 ```
 
 Here a new subscription is created. The first argument is the method that will be called. The Second is the Topic. There is a topic for each CRCL-Command with the same name as the command. At the end of this guide is a list of all CRCL commands.
 
-```
+``` python
 def print_move_to(self, data):
 ```
 
@@ -103,25 +103,25 @@ This is the function that is called whenever the plugin receives a MoveTo comman
 
 The only thing left to do is to create an instance of a robot object in the main function. For this we have to import the Robot object in the `main.py` file with:
 
-```
+``` python
 from robot import SAMYRobot
 ```
 
 Get the robot settings from the config files with:
 
-```
+``` python
 robot_settings = plugin_object.get_robot_settings(sys.argv[2])
 ```
 
 and then create the instance with:
 
-```
+``` python
 robot_object = SAMYRobot(robot_settings)
 ```
 
 The final `main.py` file looks like this:
 
-```
+``` python
 import sys
 from samyplugin import Plugin
 from robot import Robot
@@ -156,7 +156,7 @@ if __name__ == "__main__":
 The line `plugin_object.get_information_source_nodes()` reads all the information sources available in the SAMYCore and make them available for the robot\_object. For example lets write a CRCL\_Pose to the SAMYCore. The first thing we have to do is edit the configuration for the SAMY\_Core to add a information source with the type CRCL\_PoseDataType. In the config files folder there is a `InformationSources.yaml` file. 
 To create a new information source we add this to the config file:
 
-```
+``` yaml
   - InformationSource:
       InformationSourceName: "SuperPose"
       DataTypes:
@@ -166,7 +166,7 @@ To create a new information source we add this to the config file:
 You can see that it has a name and a datatype, witch is `CRCL_PoseDataType`. The name will be used to identify it from the plugin and we have to make sure that the data we write in the information source has the same datatype. 
 When changing information sources the SAMYCore needs to be restarted. We now want that, when we receive a MoveTo command, we write a pose to the information source. For that we have to add these lines to our `print_move_to` method:
 
-```
+``` python
 camera_pose = CRCL_DataTypes.CRCL_PoseDataType()
 camera_pose.point.x = 100
 pub.sendMessage("write_information_source", name="SuperPose", data=camera_pose)
