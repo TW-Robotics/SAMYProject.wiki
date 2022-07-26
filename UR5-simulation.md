@@ -15,3 +15,12 @@ For simulating the UR Robot there is an exported virtual machine that has URSim 
 Once the import is finished, we can start the virtual machine. URSim will start automatically. When URSim is running click on "About". In the window that will open we can see the IP address of the robot. We will need that address later.
 
 ![image](https://user-images.githubusercontent.com/77610858/172794774-66fbe5df-6a3a-4653-84f7-9aef66e73499.png)
+
+If the IP address only shows 0.0.0.0 then you need to switch the network mode for the virtual machine to `host-only`. To do that you have to open the settings of the virtual machine. 
+
+![image](https://user-images.githubusercontent.com/77610858/180957773-e9e6a4ae-7914-42c0-b171-529df8ecb629.png)
+
+Then got to the `Network` tab and choose `Host-only Adapter`.
+
+![image](https://user-images.githubusercontent.com/77610858/180958031-cfc8abe0-e482-4bb0-b7d1-5ab65073923a.png)
+
