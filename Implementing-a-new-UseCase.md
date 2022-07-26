@@ -10,7 +10,7 @@ Implementing a new UseCase takes 5 steps:
 
 How to create SAMYPlugins is described [here](https://github.com/TW-Robotics/SAMYProject/wiki/Write-a-new-Python-based-plugin) (Python) and [here]()(C++).\
 How to create Docker images is described [here](https://github.com/TW-Robotics/SAMYProject/wiki/Build-Docker-containers).\
-How to install and use the SAMY-BPMN Editor is described [here](https://github.com/TW-Robotics/SAMYProject/blob/main/Documentation/SAMY-BPMN_Editor_Anleitung.pdf).
+How to install and use the SAMY-BPMN Editor is described [here](https://github.com/TW-Robotics/SAMYProject/blob/main/Documentation/SAMY-BPMN_Editor_Anleitung.pdf).\
 How to edit the config files is described [here](https://github.com/TW-Robotics/SAMYProject/wiki/Editing-the-Config-Files).
 
 ## Creating the BPMN diagram
