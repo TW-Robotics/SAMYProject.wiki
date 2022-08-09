@@ -1,4 +1,6 @@
 # Editing the config files
+![SAMYConfigurationFiles](https://user-images.githubusercontent.com/77610858/183582375-2a5f271f-03d1-4e12-855d-fbe5a2c12f39.png)
+
 There are 4 config files that need to be edited:
 - DataBaseFile.yaml
 - InformationSources.yaml
