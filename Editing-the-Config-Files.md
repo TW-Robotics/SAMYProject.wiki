@@ -13,10 +13,6 @@ If you are using Windows to edit the config files, do not use the standard Windo
 This file aims to allow users loading information about CONSTANTS that are fixed and known in a system. For example, these constants could be certain locations within a factory or laboratory, known grab poses for certain objects, certain configuration values, etc.
 For each given element in this file, a variable node of the given data type will appear in the SAMYCore as a children of the DataBase object node. The value of this node will be set to the value given in this file at launch time of the SAMYCore. 
 The elements in this file can use all CRCL data types, all the OPC UA standard DataTypes and all of the OPC UA robotics specification DataTypes. Some examples are in the config files in the [SAMYControl](https://github.com/TW-Robotics/SAMYControl.git) repository (the BPMNbasedController branch). 
-### Rotation Matrices
-CRCL uses rotation matrices to represent rotations. A CRCL-Command that has a orientation as a parameter stores the X and Z Axis of a rotation matrix. 
-
-![image](https://user-images.githubusercontent.com/77610858/180972920-898b1ae6-1a96-444f-b537-51535db9a397.png)
 
 
 ## InformationSources.yaml
