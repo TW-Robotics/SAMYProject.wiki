@@ -1,11 +1,12 @@
 # Editing the config files
 ![SAMYConfigurationFiles](https://user-images.githubusercontent.com/77610858/183582375-2a5f271f-03d1-4e12-855d-fbe5a2c12f39.png)
 
-There are 4 config files that need to be edited:
+There are 5 config files that need to be edited:
 - DataBaseFile.yaml
 - InformationSources.yaml
 - RobotsConfiguration.yaml
 - Skills.yaml
+- BPMNbasedController_Configuration_File.yaml
 
 If you are using Windows to edit the config files, do not use the standard Windows editor. This will lead to corrupt files that SAMY can no longer read!
 
@@ -75,7 +76,7 @@ ComplexSkills: # Complex Skills can use CRCL commands, previously defined fundam
         - GripperAttach # Pick part
 ```
 ## BPMNbasedController_Configuration_File.yaml
-The bpmn-controller needs to know at which state the plugin is ready to receive a new command. This can be defined in the BPMNbasedController_Configuration_File.yaml file. Here is an example: 
+The BPMN-Controller needs to know at which state the plugin is ready to receive a new command and what InformationSources are relevant for the control sequence. This can be defined in the BPMNbasedController_Configuration_File.yaml file.  Here is an example: 
 ``` yaml
 States:
   RobotUR5_Ready:
@@ -83,10 +84,9 @@ States:
     type: String
     values:
      - Ready
-  Start_Ready:
-    key: Robot_RobotUR5_CurrentState
-    type: String
-    values:
-     - Ready
+InformationSources:
+  Sensor1:
+    key: InformationSource_Sensor1_0
+    type: Boolean
 ```
-The first block tells the controller that a plugin with the name RobotUR5 is ready when the state has the value Ready. This block remains the same for each plugin, only the name for the plugin needs to be changed. The format for the name of the block is `<name of the plugin>_Ready` The format for the key is `Robot_<name of the plugin>_CurrentState` The next block tells the controller when he can start to run. In this case he waits for the RobotUR5 to reach the state `ready`.
+The first block tells the controller that a plugin with the name RobotUR5 is ready when the state has the value Ready. The format for the name of the block is `<name of the plugin>_Ready` The format for the key is `Robot_<name of the plugin>_CurrentState`. The second block tells the controller that there is a InformationSource with the name Sensor1 that uses the information that is stored in the node Sensor1_0 in the SAMYCore OPCUA server. 
