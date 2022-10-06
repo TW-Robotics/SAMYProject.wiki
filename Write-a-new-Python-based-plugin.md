@@ -4,7 +4,7 @@ This guide will show you how to write a new SAMY plugin with the Python version.
 
 # Creating a virtual environment
 
-The first step is to create an virtual environment with virtualenv. This is not strictly necessary but it is recommended.
+The first step is to create a virtual environment with virtualenv. This is not strictly necessary but it is recommended.
 
 - Create a project folder.
 - Linux:
@@ -19,7 +19,10 @@ The first step is to create an virtual environment with virtualenv. This is not 
 # Install the samyplugin package
 
 - Install some dependencies with \
-`pip3 install numpy math3d scipy ipython pypubsub python-dateutil pytz lxml cryptography`
+Ubuntu: \
+`pip3 install numpy math3d scipy ipython pypubsub python-dateutil pytz lxml cryptography` \
+Windows: \
+`pip install numpy math3d scipy ipython pypubsub python-dateutil pytz lxml cryptography`
 - The latest version of the samyplugin package is in the dist folder of the [SAMYPlugin_Templates](https://github.com/TW-Robotics/SAMYPlugins_Templates) repository. Copy the file `samyplugin-0.2-py3-none-any.whl` from the dist folder into a folder named `pip` in your project directory.
 - Then install the package with `pip3 install pip/samyplugin-0.2-py3-none-any.whl`
 
@@ -56,7 +59,7 @@ if __name__ == "__main__":
 
 Now lets explain what happens in each line. First an instance of the Plugin object is created.
 
-`plugin_object.connect_to_core(sys.argv[1], 4841)` connects to the SAMYCore using the address given as a command line parameter. The first argument is the IP-address of the core, the second the port that is used by the OPCUA server of the core. The port can be defined in the config files of the SAMYCore.  
+`plugin_object.connect_to_core(sys.argv[1], 4840)` connects to the SAMYCore using the address given as a command line parameter. The first argument is the IP-address of the core, the second the port that is used by the OPCUA server of the core. The port can be defined in the config files of the SAMYCore.  
 `plugin_object.subscribe_to_core(sys.argv[2])` starts the subscription to the SAMYCore. The argument is the name of the robot as defined in the config files of the SAMYCore. The process will remain in this method, waiting for commands, until the user exits the plugin.  
 `plugin_object.disconnect_core()` closes the subscription with the SAMYCore.
 
