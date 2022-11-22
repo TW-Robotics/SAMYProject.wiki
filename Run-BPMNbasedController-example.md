@@ -19,6 +19,6 @@ The whole SAMY pipeline can now be started with the command `docker-compose up`.
 The robot should now move.
 
 To get a better understanding on how the SAMY framework works you can start each component in a separate window. To do that you have to add the name of the component to the `docker-compose up` command. In this example there are three components that can be started with:
-- `docker-compompose up core`
+- `docker-compose up core`
 - `docker-compose up ur5`
 - `docker-compose up controller`
