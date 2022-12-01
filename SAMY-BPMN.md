@@ -1,5 +1,5 @@
 
-# Installation
+# Installation Windows
 Für die Installation des SAMY-BPMN Editors ist lediglich die Installation von OpenJDK 14 notwendig.
 Alle erforderlichen Komponenten des Editors selbst sind im Verzeichnis samy_bpmn_editor-1.1.0 enthalten
 und bedürfen keine weitere Installation oder Konfiguration.
@@ -20,6 +20,16 @@ Sollte es hier zu problemen kommen ist warscheinlich noch eine andere Version vo
 ![image](https://user-images.githubusercontent.com/77610858/180411472-a25d6e9f-31c2-40cc-bc2f-ea1d4fa6e4ee.png)
 
 ![image](https://user-images.githubusercontent.com/77610858/180411486-652ceeb0-4359-4926-9b09-6c735946fff6.png)
+
+# Installation Linux (Ubuntu)
+- Download the program here: [FHTW cloud](https://cloud.technikum-wien.at/s/QPRzfDX7dsoTJZd)
+- Extract the zip
+- Change permissions of executable 
+- Check if you have java installed with `java --version`
+- If not install java with `sudo apt install default-jre`
+- Launch the program by double clicking the `SAMYBpmnEditor` executable
+- On first start you have to set a new Workspace. This will be the folder where all your diagrams will be stored.
+
 
 # Erste Schritte
 In diesem Kapitel werden die grundlegenden Schritte für die Bedienung des Editors erklärt und bildlich dargestellt. Dies umfasst das Starten der Anwenung inklusive einmaligem Einstellen eines Arbeitsverzeichnisses, dem Erstellen von Projekten und dem Erstellen von Diagrammen.
